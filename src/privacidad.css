@@ -1,0 +1,65 @@
+@font-face {
+  font-family: 'Edit Undo';
+  src: url('./assets/edit-undo.ttf') format('truetype');
+  font-display: swap;
+}
+
+/* El texto va en una fuente normal para que se lea bien; la del juego, solo en los títulos. */
+body {
+  margin: 0;
+  background: #28282e;
+  color: #fff7e4;
+  font-family: system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+main {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Edit Undo', monospace;
+  font-weight: normal;
+  line-height: 1.15;
+}
+
+h1,
+.title {
+  margin: 2rem 0 1rem;
+  font-size: 2.5rem;
+}
+
+h2,
+h3 {
+  margin: 2.25rem 0 0.5rem;
+  color: #b0eb93;
+  font-size: 1.6rem;
+}
+
+.title {
+  color: inherit;
+}
+
+a {
+  color: #accce4;
+}
+
+li {
+  margin: 0.4rem 0;
+}
+
+hr {
+  margin: 3.5rem 0;
+  border: 0;
+  border-top: 2px solid #6d5671;
+}

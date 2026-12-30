@@ -29,6 +29,9 @@ export default defineConfig({
     assetsInlineLimit: 0, // la CSP no permite URIs data:
     modulePreload: { polyfill: false },
     sourcemap: false,
+    rolldownOptions: {
+      input: ['index.html', 'privacidad/index.html'],
+    },
   },
   preview: { headers: securityHeaders },
 })
