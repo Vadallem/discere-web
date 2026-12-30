@@ -1,0 +1,104 @@
+@font-face {
+  font-family: 'Edit Undo';
+  src: url('./assets/edit-undo.ttf') format('truetype');
+  font-display: block;
+}
+
+/* --px: tamaño en pantalla de un píxel del arte. Siempre entero, para que
+   los sprites se vean nítidos. */
+:root {
+  --px: 6px;
+  --ink: #28282e;
+  --cream: #fff7e4;
+}
+
+@media (min-width: 560px) and (min-height: 480px) {
+  :root {
+    --px: 10px;
+  }
+}
+
+@media (min-width: 1000px) and (min-height: 760px) {
+  :root {
+    --px: 14px;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--cream);
+  font-family: 'Edit Undo', monospace;
+}
+
+.screen {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+h1 {
+  margin: 0;
+}
+
+/* Tira de 8 cuadros de 48x40 */
+.logo {
+  display: block;
+  width: calc(48 * var(--px));
+  height: calc(40 * var(--px));
+  background: url('./assets/logo.png') 0 0 / calc(384 * var(--px)) 100%;
+  image-rendering: pixelated;
+  animation: float 1.2s steps(8) infinite;
+}
+
+.soon {
+  margin: 0;
+  /* Un píxel de la fuente mide 0.072em; así equivale a medio --px. */
+  font-size: calc(var(--px) / 2 / 0.072);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Los puntos saltan uno tras otro, sin mover el resto del texto. */
+.dot {
+  display: inline-block;
+  animation: hop 1.5s step-end infinite;
+}
+
+.dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes hop {
+  0%,
+  24% {
+    transform: translateY(calc(var(--px) / -2));
+  }
+  8% {
+    transform: translateY(calc(var(--px) * -1));
+  }
+  32%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes float {
+  to {
+    background-position-x: calc(-384 * var(--px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo,
+  .dot {
+    animation: none;
+  }
+}
